@@ -1,0 +1,33 @@
+name: Deploy Power BI (BIS) once
+
+# Disparo manual para publicar o pacote BIS enquanto o repo
+# i-educar-powerbi-package ainda não tem os secrets Laguna.
+on:
+  workflow_dispatch:
+    inputs:
+      run_tests:
+        description: Rodar testes do módulo
+        type: boolean
+        default: false
+      run_migrate:
+        description: Rodar migrate do pacote
+        type: boolean
+        default: true
+
+concurrency:
+  group: deploy-laguna-powerbi-once
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    uses: i-Educar/i-educar-laguna-ambiente-package/.github/workflows/reusable-deploy-laguna.yml@fe3f84e1b77468e00e0be1700bbbb9c509b18cea
+    with:
+      package_repo: i-educar-powerbi-package
+      server_path: packages/serventec/i-educar-bis-package
+      environment: laguna-production
+      run_tests: ${{ inputs.run_tests }}
+      run_migrate: ${{ inputs.run_migrate }}
+    secrets: inherit
