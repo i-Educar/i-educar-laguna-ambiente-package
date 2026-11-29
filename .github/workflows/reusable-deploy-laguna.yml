@@ -84,9 +84,9 @@ jobs:
             exit 1
           fi
           case "$REL" in
-            packages/buriti/*|packages/portabilis/*) ;;
+            packages/buriti/*|packages/portabilis/*|packages/serventec/*) ;;
             *)
-              echo "::error::server_path inválido: $REL (esperado packages/buriti/... ou packages/portabilis/...)"
+              echo "::error::server_path inválido: $REL (esperado packages/buriti/... , packages/portabilis/... ou packages/serventec/...)"
               exit 1
               ;;
           esac
