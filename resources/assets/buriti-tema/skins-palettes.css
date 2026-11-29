@@ -41,7 +41,11 @@ body.tema-buriti-laguna .ieducar-sidebar,
 body.tema-buriti #menu_lateral,
 body.tema-buriti-laguna #menu_lateral,
 body.tema-buriti td.r3c1,
-body.tema-buriti-laguna td.r3c1 {
+body.tema-buriti-laguna td.r3c1,
+body.tema-buriti .app > .lateral,
+body.tema-buriti-laguna .app > .lateral,
+body.tema-buriti aside.lateral,
+body.tema-buriti-laguna aside.lateral {
   background: #f3f5f8 !important;
   color: #243447 !important;
   border-right: 1px solid #e3e8ef !important;
@@ -92,7 +96,9 @@ body.tema-ebano .ieducar-header {
 
 body.tema-ebano .ieducar-sidebar,
 body.tema-ebano #menu_lateral,
-body.tema-ebano td.r3c1 {
+body.tema-ebano td.r3c1,
+body.tema-ebano .app > .lateral,
+body.tema-ebano aside.lateral {
   background: #f7f3ec !important;
   color: #2a2420 !important;
   border-right: 1px solid #e8e0d4 !important;
@@ -133,7 +139,9 @@ body.tema-horizonte .ieducar-header {
 
 body.tema-horizonte .ieducar-sidebar,
 body.tema-horizonte #menu_lateral,
-body.tema-horizonte td.r3c1 {
+body.tema-horizonte td.r3c1,
+body.tema-horizonte .app > .lateral,
+body.tema-horizonte aside.lateral {
   background: #f3f5f8 !important;
   color: #1e293b !important;
   border-right: 1px solid #e2e8f0 !important;
@@ -175,7 +183,9 @@ body.tema-orbita .ieducar-header {
 
 body.tema-orbita .ieducar-sidebar,
 body.tema-orbita #menu_lateral,
-body.tema-orbita td.r3c1 {
+body.tema-orbita td.r3c1,
+body.tema-orbita .app > .lateral,
+body.tema-orbita aside.lateral {
   background: #0f1524 !important;
   border-right: 1px solid #1e2940 !important;
   color: #dce8e4 !important;
@@ -228,7 +238,9 @@ body.tema-litoral .ieducar-header {
 
 body.tema-litoral .ieducar-sidebar,
 body.tema-litoral #menu_lateral,
-body.tema-litoral td.r3c1 {
+body.tema-litoral td.r3c1,
+body.tema-litoral .app > .lateral,
+body.tema-litoral aside.lateral {
   background: #f2f6f5 !important;
   color: #1a2f3a !important;
   border-right: 1px solid #dce6e3 !important;

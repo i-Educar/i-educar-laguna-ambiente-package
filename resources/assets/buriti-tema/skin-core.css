@@ -215,7 +215,9 @@ body.tema-buriti-skin .ieducar-header-links .notifications img {
  */
 body.tema-buriti-skin .ieducar-sidebar,
 body.tema-buriti-skin #menu_lateral,
-body.tema-buriti-skin td.r3c1 {
+body.tema-buriti-skin td.r3c1,
+body.tema-buriti-skin .app > .lateral,
+body.tema-buriti-skin aside.lateral {
   width: var(--lateral-w) !important;
   background: var(--nav) !important;
   color: var(--nav-texto) !important;
@@ -662,7 +664,9 @@ html[data-buriti-modo="escuro"] body.tema-buriti-skin .ieducar-header {
 
 html[data-buriti-modo="escuro"] body.tema-buriti-skin .ieducar-sidebar,
 html[data-buriti-modo="escuro"] body.tema-buriti-skin #menu_lateral,
-html[data-buriti-modo="escuro"] body.tema-buriti-skin td.r3c1 {
+html[data-buriti-modo="escuro"] body.tema-buriti-skin td.r3c1,
+html[data-buriti-modo="escuro"] body.tema-buriti-skin .app > .lateral,
+html[data-buriti-modo="escuro"] body.tema-buriti-skin aside.lateral {
   background: #0c1018 !important;
   border-color: var(--linha) !important;
   color: var(--nav-texto);
