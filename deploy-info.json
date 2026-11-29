@@ -1,9 +1,9 @@
 {
   "package": "i-educar-laguna-ambiente-package",
   "composer": "buriti/i-educar-laguna-ambiente-package",
-  "version": "0.3.28",
+  "version": "0.3.29",
   "sha": "pending",
   "full_sha": "pending",
-  "deployed_at": "2026-11-29T03:40:27Z",
+  "deployed_at": "2026-11-29T13:57:41Z",
   "source": "github-actions"
 }
