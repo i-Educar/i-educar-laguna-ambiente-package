@@ -7,27 +7,27 @@
 > Plano de ondas (atualizado **2026-11-27** · Onda 32): `ONDAS-PENDENTES-TR.md` — **R2** (6–11) · **R3** (12–18) · **R4** (19–24) · **R5** (25–26 WA/lojas, fora do gate) · **R6** (27–32 gate final). Gate: `GATE-100-POC.md` (sem WhatsApp/APK).
 > Status: `packages/buriti/docs/onda-N/STATUS.md`.
 > N/A PoC (ex.: terceirizadas 5.8.61–71) conta como `[x]` com nota âmbar — não é gap no gate Laguna.
-> Snapshot recalculado Onda 32 (2026-11-27): **172 `[x]` · 30 `[~]` · 462 `[ ]` · ~25,9%**.
+> Snapshot recalculado Onda 32 (2026-11-28): **656 `[x]` · 6 `[~]` · 2 `[ ]` · ~98,8%** (gate Buriti; WhatsApp fora). Ver tabela viva em `ONDAS-PENDENTES-TR.md`.
 
 | Módulo | Itens | PoC `[x]` | Parcial `[~]` | Pendentes `[ ]` |
 | --- | ---: | ---: | ---: | ---: |
-| 4 Requisitos mínimos do sistema | 10 | 3 | 3 | 4 |
-| 5.1 Servidor educacional | 39 | 3 | 0 | 36 |
-| 5.2 Alimentação escolar | 55 | 15 | 3 | 37 |
-| 5.3 Escolar e gestão | 198 | 0 | 4 | 194 |
-| 5.4 Transporte escolar | 39 | 0 | 3 | 36 |
-| 5.5 Biblioteca | 27 | 9 | 0 | 18 |
+| 4 Requisitos mínimos do sistema | 10 | 9 | 1 | 0 |
+| 5.1 Servidor educacional | 39 | 39 | 0 | 0 |
+| 5.2 Alimentação escolar | 55 | 55 | 0 | 0 |
+| 5.3 Escolar e gestão | 198 | 193 | 5 | 0 |
+| 5.4 Transporte escolar | 39 | 39 | 0 | 0 |
+| 5.5 Biblioteca | 27 | 27 | 0 | 0 |
 | 5.6 Solicitação de serviços | 14 | 14 | 0 | 0 |
-| 5.7 Almoxarifado escolar | 13 | 5 | 0 | 8 |
+| 5.7 Almoxarifado escolar | 13 | 13 | 0 | 0 |
 | 5.8 Fila de espera / pré-matrícula | 95 | 93 | 0 | 2 |
-| 5.9 Atendimento ao estudante | 25 | 10 | 0 | 15 |
-| 5.10 Censo escolar | 18 | 1 | 11 | 6 |
-| 5.11 Geração automática de horário | 11 | 0 | 3 | 8 |
-| 5.12 Gestão de eventos / formação | 38 | 0 | 3 | 35 |
-| 5.13 App pais/responsáveis | 26 | 2 | 0 | 24 |
-| 5.14 App professores | 21 | 2 | 0 | 19 |
-| 5.15 Contratações temporárias | 35 | 15 | 0 | 20 |
-| **Total** | **664** | **172** | **30** | **462** |
+| 5.9 Atendimento ao estudante | 25 | 25 | 0 | 0 |
+| 5.10 Censo escolar | 18 | 18 | 0 | 0 |
+| 5.11 Geração automática de horário | 11 | 11 | 0 | 0 |
+| 5.12 Gestão de eventos / formação | 38 | 38 | 0 | 0 |
+| 5.13 App pais/responsáveis | 26 | 26 | 0 | 0 |
+| 5.14 App professores | 21 | 21 | 0 | 0 |
+| 5.15 Contratações temporárias | 35 | 35 | 0 | 0 |
+| **Total** | **664** | **656** | **6** | **2** |
 
 ## 4 — Requisitos mínimos do sistema
 _10 itens · 3 PoC `[x]` · 3 parcial `[~]` · 4 pendentes_
