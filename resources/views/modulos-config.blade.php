@@ -5,7 +5,7 @@
 @section('icone-tela', 'fa-sliders')
 @section('titulo-tela', 'Configuração dos módulos')
 @section('lead')
-    Clique em um cartão para ativar o módulo e o contato do setor. Em APP e Governança use a entrada do módulo para configuração, tokens e suspensões.
+    Clique em um cartão para ativar o módulo e o contato do setor. Em APP e Governança use a entrada do módulo para configuração, tokens e suspensões. Módulos agregados ao RH também aparecem aqui para governança específica.
 @endsection
 
 @section('conteudo')
@@ -77,6 +77,9 @@
                 @endif
                 @if(!$m['tenant_ok'] && $m['ativo'])
                     <span class="badge warn">Tenant</span>
+                @endif
+                @if(!empty($m['agregado_em']))
+                    <span class="badge muted">Agregado em {{ $m['agregado_em_nome'] ?? $m['agregado_em'] }}</span>
                 @endif
                 @if($m['ativo'] && empty($m['contato_ok']))
                     <span class="badge warn">Contato incompleto</span>

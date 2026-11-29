@@ -158,7 +158,7 @@ final class ModuloConfiguracao
     {
         $itens = [];
         foreach (CatalogoModulos::todos() as $mod) {
-            if (! empty($mod['ocultar_painel']) || ! empty($mod['agregado_em'])) {
+            if (! empty($mod['ocultar_painel'])) {
                 continue;
             }
             $id = (string) $mod['id'];
@@ -166,6 +166,16 @@ final class ModuloConfiguracao
             $salvas = self::diretivasSalvas($id);
             $ativo = self::ativo($id);
             $tenantOk = PackageTenant::allows((string) $mod['composer']);
+            $agregadoEm = (string) ($mod['agregado_em'] ?? '');
+            $agregadoEmNome = null;
+            if ($agregadoEm !== '') {
+                foreach (CatalogoModulos::todos() as $pai) {
+                    if ((string) ($pai['id'] ?? '') === $agregadoEm) {
+                        $agregadoEmNome = (string) ($pai['nome'] ?? $agregadoEm);
+                        break;
+                    }
+                }
+            }
 
             $diretivas = [];
             $dominio = self::valoresDominio($id);
@@ -223,6 +233,8 @@ final class ModuloConfiguracao
                 'icone' => $mod['icone'] ?? 'fa-cube',
                 'admin_url' => $mod['admin_url'] ?? null,
                 'admin_links' => is_array($mod['admin_links'] ?? null) ? $mod['admin_links'] : [],
+                'agregado_em' => $agregadoEm !== '' ? $agregadoEm : null,
+                'agregado_em_nome' => $agregadoEmNome,
                 'processos' => $mod['processos'] ?? [],
                 'ativo' => $ativo,
                 'tenant_ok' => $tenantOk,
