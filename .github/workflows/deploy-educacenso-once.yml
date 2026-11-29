@@ -1,0 +1,33 @@
+name: Deploy Educacenso import (once)
+
+# Publica o pacote enquanto o Environment do repo próprio ainda não tem todos os secrets.
+on:
+  workflow_dispatch:
+    inputs:
+      run_tests:
+        description: Rodar testes do módulo
+        type: boolean
+        default: true
+      run_migrate:
+        description: Rodar migrate do pacote
+        type: boolean
+        default: true
+
+concurrency:
+  group: deploy-laguna-educacenso-once
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    uses: i-Educar/i-educar-laguna-ambiente-package/.github/workflows/reusable-deploy-laguna.yml@62ac194c90521afac194df8473155c2f4a72adb4
+    with:
+      package_repo: i-educar-educacenso-import-package
+      server_path: packages/buriti/i-educar-educacenso-import-package
+      ref: main
+      environment: laguna-production
+      run_tests: ${{ inputs.run_tests }}
+      run_migrate: ${{ inputs.run_migrate }}
+    secrets: inherit

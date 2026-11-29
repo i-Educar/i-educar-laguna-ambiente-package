@@ -1,0 +1,33 @@
+name: Deploy Advanced Reports (once)
+
+# Publica o pacote Serventec via hub Laguna (secrets no Environment deste repo).
+on:
+  workflow_dispatch:
+    inputs:
+      run_tests:
+        description: Rodar testes do módulo
+        type: boolean
+        default: false
+      run_migrate:
+        description: Rodar migrate do pacote
+        type: boolean
+        default: true
+
+concurrency:
+  group: deploy-laguna-advreport-once
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    uses: i-Educar/i-educar-laguna-ambiente-package/.github/workflows/reusable-deploy-laguna.yml@62ac194c90521afac194df8473155c2f4a72adb4
+    with:
+      package_repo: i-educar-advreport-package
+      server_path: packages/serventec/i-educar-advanced-reports-package
+      ref: '2.12'
+      environment: laguna-production
+      run_tests: ${{ inputs.run_tests }}
+      run_migrate: ${{ inputs.run_migrate }}
+    secrets: inherit
