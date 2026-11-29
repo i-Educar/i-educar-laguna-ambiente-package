@@ -181,8 +181,13 @@ jobs:
           git add composer.json deploy-info.json
           if ! git diff --cached --quiet; then
             git commit -m "chore: bump version to ${VERSION} [skip ci]"
+            # Prefer inputs.ref (deploy one-shot cross-repo); senão a branch do caller.
+            TARGET_REF='${{ inputs.ref }}'
+            if [ -z "$TARGET_REF" ]; then
+              TARGET_REF="${GITHUB_REF_NAME}"
+            fi
             # Checkout por SHA deixa detached HEAD — precisa refspec completo.
-            git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"
+            git push origin "HEAD:refs/heads/${TARGET_REF}"
           fi
           SHA=$(git rev-parse --short HEAD)
           FULL=$(git rev-parse HEAD)
