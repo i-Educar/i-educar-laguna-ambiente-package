@@ -617,23 +617,19 @@
         .acao-topo-buriti .avatar-topo { width: 24px; height: 24px; border-radius: 7px; }
         .cabeca-tela h1, .identidade-tela h1 { font-size: .98rem !important; }
         .botao.icone,
-        .acoes-tela > .botao,
-        .acoes-tela > form > .botao,
-        .acoes-tela > form > button.botao,
-        .acoes-tela > .botao.informes,
-        .acoes-tela > .botao.ajuda {
+        .botao.informes,
+        .botao.ajuda {
             width: 36px; min-width: 36px; height: 36px; min-height: 36px;
         }
-        /* Esconde texto residual dentro de botões de ação (só ícone) */
-        .acoes-tela > .botao,
-        .acoes-tela > form > .botao {
-            font-size: 0 !important;
-            gap: 0 !important;
-            padding: 0 !important;
+        .acoes-tela > .botao:not(.icone):not(.informes):not(.ajuda),
+        .acoes-tela > a.botao:not(.icone):not(.informes):not(.ajuda) {
+            width: auto; min-width: 0; height: auto; min-height: 36px;
+            padding: 7px 10px; gap: 6px;
+            font-size: .82rem !important;
         }
-        .acoes-tela > .botao > i,
-        .acoes-tela > form > .botao > i {
-            font-size: 1rem !important;
+        .acoes-tela > .botao:not(.icone):not(.informes):not(.ajuda) > i,
+        .acoes-tela > a.botao:not(.icone):not(.informes):not(.ajuda) > i {
+            font-size: .95rem !important;
             line-height: 1;
         }
         .bloco, .cartao, .card { padding: 12px !important; }
@@ -925,9 +921,9 @@
 
     .buriti-trilho,
     .acoes-tela {
-        display: flex; flex-wrap: nowrap; align-items: center; gap: 8px;
+        display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
     }
-    .acoes-tela { flex: none; }
+    .acoes-tela { flex: none; max-width: 100%; justify-content: flex-end; }
     .buriti-trilho {
         margin: 0 0 14px; padding: 10px 12px; border-radius: 14px;
         background: color-mix(in srgb, #fff 88%, var(--clara, #e8eef2));
@@ -953,37 +949,47 @@
     }
     .botao.mais { order: 5; }
     /*
-     * Padrão de ações do cabeçalho (todos os módulos):
-     * botões só com ícone + title/aria-label; ao fim: Informes (I) e Ajuda (?).
+     * Cabeçalho: .botao.icone / Informes / Ajuda = quadrado só-ícone.
+     * Demais .botao em .acoes-tela mantêm rótulo (padding/gap naturais).
      */
     .botao.icone,
-    .acoes-tela > .botao,
-    .acoes-tela > form > .botao,
-    .acoes-tela > form > button.botao {
+    .botao.informes,
+    .botao.ajuda {
         width: 40px; min-width: 40px; height: 40px; min-height: 40px;
         padding: 0; gap: 0; justify-content: center; flex: none;
         white-space: nowrap;
-        /* Isola de .marca .icone / .icone legado nos layouts de módulo */
         box-shadow: none;
         border-radius: 10px;
     }
-    .botao.icone:not(.claro):not(.informes):not(.ajuda):not(.perigo),
-    .acoes-tela > .botao:not(.claro):not(.informes):not(.ajuda):not(.perigo),
-    .acoes-tela > form > .botao:not(.claro):not(.informes):not(.ajuda):not(.perigo) {
+    .botao.icone:not(.claro):not(.informes):not(.ajuda):not(.perigo) {
         background: var(--cor-tela, var(--cor, #0f4c5c));
         color: #fff;
     }
-    .botao.claro.icone,
-    .acoes-tela > .botao.claro,
-    .acoes-tela > form > .botao.claro {
+    .botao.claro.icone {
         background: var(--superficie, #fff);
         color: var(--cor-tela, var(--cor, #0f4c5c));
         border: 1px solid color-mix(in srgb, var(--cor-tela, var(--cor)) 35%, var(--linha, #cfd8df));
     }
     .botao.icone i,
-    .acoes-tela > .botao > i,
-    .acoes-tela > form > .botao > i {
+    .botao.informes i,
+    .botao.ajuda i {
         font-size: 1.05rem; line-height: 1; margin: 0;
+    }
+    .acoes-tela > .botao:not(.icone):not(.informes):not(.ajuda),
+    .acoes-tela > form > .botao:not(.icone):not(.informes):not(.ajuda),
+    .acoes-tela > a.botao:not(.icone):not(.informes):not(.ajuda) {
+        width: auto; min-width: 0; height: auto; min-height: 40px;
+        padding: 8px 12px; gap: 8px; flex: none;
+        white-space: nowrap;
+        font-size: inherit; line-height: 1.2;
+        border-radius: 10px;
+    }
+    .acoes-tela > .botao:not(.icone):not(.informes):not(.ajuda) > i,
+    .acoes-tela > a.botao:not(.icone):not(.informes):not(.ajuda) > i {
+        font-size: 1rem; line-height: 1; margin: 0;
+    }
+    .acoes-tela > .buriti-modal-backdrop {
+        position: fixed; /* não participa do flex do cabeçalho */
     }
     /* Informes (I) penúltimo; Ajuda (?) sempre o último no cabeçalho */
     .botao.informes,
