@@ -1,9 +1,9 @@
 {
-  "package": "i-educar-powerbi-package",
+  "package": "i-educar-laguna-ambiente-package",
   "composer": "buriti/i-educar-laguna-ambiente-package",
-  "version": "0.3.27",
+  "version": "0.3.28",
   "sha": "pending",
   "full_sha": "pending",
-  "deployed_at": "2026-11-29T03:36:02Z",
+  "deployed_at": "2026-11-29T03:40:27Z",
   "source": "github-actions"
 }
