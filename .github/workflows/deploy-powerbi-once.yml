@@ -23,10 +23,12 @@ permissions:
 
 jobs:
   deploy:
-    uses: i-Educar/i-educar-laguna-ambiente-package/.github/workflows/reusable-deploy-laguna.yml@fe3f84e1b77468e00e0be1700bbbb9c509b18cea
+    # Pin atualizado no mesmo push (SHA resolvido após merge — ver REUSABLE_PIN).
+    uses: i-Educar/i-educar-laguna-ambiente-package/.github/workflows/reusable-deploy-laguna.yml@main
     with:
       package_repo: i-educar-powerbi-package
       server_path: packages/serventec/i-educar-bis-package
+      ref: main
       environment: laguna-production
       run_tests: ${{ inputs.run_tests }}
       run_migrate: ${{ inputs.run_migrate }}

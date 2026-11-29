@@ -119,9 +119,12 @@ jobs:
         with:
           fetch-depth: 0
           path: package
+          # Sempre o repo do módulo — permite deploy cross-repo (hub → pacote).
+          repository: i-Educar/${{ inputs.package_repo }}
           # Token de deploy (não GITHUB_TOKEN) — bump/tag com permissions: contents: read.
           token: ${{ secrets.LAGUNA_DEPLOY_TOKEN }}
-          ref: ${{ inputs.ref != '' && inputs.ref || github.sha }}
+          # ref explícito, ou SHA do caller quando o caller É o pacote; senão default branch.
+          ref: ${{ inputs.ref != '' && inputs.ref || (github.repository == format('i-Educar/{0}', inputs.package_repo) && github.sha || 'main') }}
 
       - name: Bump de versão do módulo (composer.json)
         id: version
