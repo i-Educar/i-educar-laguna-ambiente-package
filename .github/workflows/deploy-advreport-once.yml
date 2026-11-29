@@ -22,7 +22,7 @@ permissions:
 
 jobs:
   deploy:
-    uses: i-Educar/i-educar-laguna-ambiente-package/.github/workflows/reusable-deploy-laguna.yml@62ac194c90521afac194df8473155c2f4a72adb4
+    uses: i-Educar/i-educar-laguna-ambiente-package/.github/workflows/reusable-deploy-laguna.yml@cfe1ce8e9c014b51689ad11477bf642be56667c5
     with:
       package_repo: i-educar-advreport-package
       server_path: packages/serventec/i-educar-advanced-reports-package
