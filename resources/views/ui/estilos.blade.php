@@ -402,7 +402,17 @@
     footer.rodape-coop-buriti a { color: var(--suave, #5b6b76); text-decoration: none; font-weight: 600; }
     footer.rodape-coop-buriti a:hover { text-decoration: underline; color: var(--tinta, #16384a); }
     footer.rodape-coop-buriti .sep { opacity: .45; margin: 0 4px; }
-    footer.rodape-coop-buriti .versoes { opacity: .9; }
+    footer.rodape-coop-buriti .versoes {
+        opacity: .95; display: inline-flex; flex-wrap: wrap; align-items: center; gap: 2px 0; max-width: 100%;
+    }
+    footer.rodape-coop-buriti .chip-versao { white-space: nowrap; }
+    footer.rodape-coop-buriti .chip-eco {
+        display: inline-flex; align-items: center; gap: 4px;
+        padding: 1px 7px; border-radius: 999px;
+        background: color-mix(in srgb, var(--cor, #1a5f9e) 12%, transparent);
+        color: var(--cor, #1a5f9e); font-weight: 700;
+    }
+    footer.rodape-coop-buriti .chip-eco strong { font-weight: 800; letter-spacing: .02em; }
     /* Barra de fechar só no menu mobile em tela cheia */
     .buriti-lateral-fechar-bar { display: none; }
 

@@ -31,7 +31,9 @@ class LagunaAmbienteServiceProvider extends ServiceProvider
 
     public function register(): void
     {
-        $this->mergeConfigFrom(dirname(__DIR__, 2).'/config/laguna-ambiente.php', 'laguna-ambiente');
+        $root = dirname(__DIR__, 2);
+        $this->mergeConfigFrom($root.'/config/laguna-ambiente.php', 'laguna-ambiente');
+        $this->mergeConfigFrom($root.'/config/ecossistema.php', 'ecossistema');
         // Após reinstalação do BI / package:discover, config/app.php às vezes perde
         // providers Buriti. Re-registra o catálogo Laguna para evitar 404 nos módulos.
         $this->garantirProvidersCatalogo();
