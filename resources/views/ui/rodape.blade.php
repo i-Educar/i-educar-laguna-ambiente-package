@@ -1,5 +1,5 @@
 {{--
-  Rodapé — versão do ecossistema + stack (PHP, Laravel, PostgreSQL, NGINX) + cooperação.
+  Rodapé — versão do ecossistema + i-Educar + i-Diário + stack + cooperação.
   Variáveis opcionais: $moduloRodape, $versaoApp, $stackVersoes
 --}}
 @php
@@ -13,6 +13,7 @@
         ?? (string) (config('app.version') ?? '2.12');
     $ecoVersao = $stack['ecossistema'] ?? (string) config('ecossistema.versao', '3.0');
     $ecoNome = $stack['nome'] ?? (string) config('ecossistema.nome', 'Ecossistema');
+    $idiario = $stack['idiario'] ?? null;
     $ano = date('Y');
 @endphp
 <footer class="rodape-coop-buriti" aria-label="Versões do sistema e créditos">
@@ -22,6 +23,10 @@
         </span>
         <span class="sep">·</span>
         <span class="chip-versao" title="Núcleo i-Educar">i-Educar {{ $versaoApp }}</span>
+        @if(!empty($idiario))
+            <span class="sep">·</span>
+            <span class="chip-versao" title="Portal do professor (i-Diário)">i-Diário {{ $idiario }}</span>
+        @endif
         @if(!empty($stack['php']))
             <span class="sep">·</span>
             <span class="chip-versao" title="Runtime PHP">PHP {{ $stack['php'] }}</span>

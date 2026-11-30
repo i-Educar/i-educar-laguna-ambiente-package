@@ -20,6 +20,7 @@ final class EcossistemaVersao
      *   codinome: string,
      *   lancado_em: string,
      *   ieducar: string,
+     *   idiario: ?string,
      *   php: string,
      *   laravel: string,
      *   postgresql: ?string,
@@ -34,6 +35,7 @@ final class EcossistemaVersao
         $codinome = (string) config('ecossistema.codinome', 'Laguna');
         $lancado = (string) config('ecossistema.lancado_em', '');
         $ieducar = self::versaoIeducar();
+        $idiario = self::versaoIdiario();
         $php = self::versaoPhp();
         $laravel = self::versaoLaravel();
         $pg = self::versaoPostgresql();
@@ -42,9 +44,12 @@ final class EcossistemaVersao
         $itens = [
             ['chave' => 'ecossistema', 'rotulo' => $nome, 'valor' => $eco],
             ['chave' => 'ieducar', 'rotulo' => 'i-Educar', 'valor' => $ieducar],
-            ['chave' => 'php', 'rotulo' => 'PHP', 'valor' => $php],
-            ['chave' => 'laravel', 'rotulo' => 'Laravel', 'valor' => $laravel],
         ];
+        if ($idiario !== null && $idiario !== '') {
+            $itens[] = ['chave' => 'idiario', 'rotulo' => 'i-Diário', 'valor' => $idiario];
+        }
+        $itens[] = ['chave' => 'php', 'rotulo' => 'PHP', 'valor' => $php];
+        $itens[] = ['chave' => 'laravel', 'rotulo' => 'Laravel', 'valor' => $laravel];
         if ($pg !== null && $pg !== '') {
             $itens[] = ['chave' => 'postgresql', 'rotulo' => 'PostgreSQL', 'valor' => $pg];
         }
@@ -58,6 +63,7 @@ final class EcossistemaVersao
             'codinome' => $codinome,
             'lancado_em' => $lancado,
             'ieducar' => $ieducar,
+            'idiario' => $idiario,
             'php' => $php,
             'laravel' => $laravel,
             'postgresql' => $pg,
@@ -69,6 +75,67 @@ final class EcossistemaVersao
     public static function versaoEcossistema(): string
     {
         return (string) config('ecossistema.versao', '3.0');
+    }
+
+    public static function rotuloEcossistemaCurto(): string
+    {
+        $nome = (string) config('ecossistema.nome', 'Ecossistema');
+        $ver = self::versaoEcossistema();
+
+        return trim($nome.' '.$ver);
+    }
+
+    public static function versaoIdiario(): ?string
+    {
+        $cfg = config('ecossistema.idiario_versao');
+        if (is_string($cfg) && trim($cfg) !== '') {
+            return ltrim(trim($cfg), 'v');
+        }
+
+        $ttl = max(30, (int) config('ecossistema.cache_segundos', 300));
+        try {
+            return Cache::remember('ecossistema.stack.idiario', $ttl, static function (): ?string {
+                foreach ([
+                    base_path('../i-diario'),
+                    base_path('i-diario'),
+                    dirname(base_path()).'/i-diario',
+                ] as $root) {
+                    if (! is_dir($root)) {
+                        continue;
+                    }
+                    $versionFile = $root.'/VERSION';
+                    if (is_file($versionFile)) {
+                        $v = trim((string) file_get_contents($versionFile));
+                        if ($v !== '') {
+                            return ltrim($v, 'v');
+                        }
+                    }
+                    $pkg = $root.'/package.json';
+                    if (is_file($pkg)) {
+                        $json = json_decode((string) file_get_contents($pkg), true);
+                        if (is_array($json) && ! empty($json['version'])) {
+                            return ltrim((string) $json['version'], 'v');
+                        }
+                    }
+                    // Tag mais recente no clone local (se houver)
+                    $tagsDir = $root.'/.git/refs/tags';
+                    if (is_dir($tagsDir)) {
+                        $tags = array_values(array_filter(scandir($tagsDir) ?: [], static fn ($t): bool => is_string($t) && $t !== '.' && $t !== '..'));
+                        if ($tags !== []) {
+                            usort($tags, 'version_compare');
+                            $last = (string) end($tags);
+
+                            return ltrim($last, 'v');
+                        }
+                    }
+                }
+
+                // Última release pública conhecida da linha Portabilis (fallback estável).
+                return '1.5.0';
+            });
+        } catch (Throwable) {
+            return '1.5.0';
+        }
     }
 
     public static function versaoIeducar(): string

@@ -18,7 +18,13 @@ return [
     'lancado_em' => env('ECOSSISTEMA_LANCADO_EM', '2026-11-30'),
 
     /**
-     * Cache em segundos das versões de runtime (PostgreSQL/NGINX).
+     * Versão do i-Diário exibida no rodapé (após i-Educar).
+     * Preferir IDIARIO_VERSION no .env; senão tenta checkout local / release conhecida.
+     */
+    'idiario_versao' => env('IDIARIO_VERSION'),
+
+    /**
+     * Cache em segundos das versões de runtime (PostgreSQL/NGINX/i-Diário).
      * PHP/Laravel são baratos; PG/NGINX podem exigir consulta.
      */
     'cache_segundos' => (int) env('ECOSSISTEMA_STACK_CACHE', 300),
