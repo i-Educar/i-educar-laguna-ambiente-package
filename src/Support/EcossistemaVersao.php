@@ -31,7 +31,7 @@ final class EcossistemaVersao
     public static function resumo(): array
     {
         $eco = (string) config('ecossistema.versao', '3.0');
-        $nome = (string) config('ecossistema.nome', 'Ecossistema');
+        $nome = (string) config('ecossistema.nome', 'ECO');
         $codinome = (string) config('ecossistema.codinome', 'Laguna');
         $lancado = (string) config('ecossistema.lancado_em', '');
         $ieducar = self::versaoIeducar();
@@ -79,7 +79,7 @@ final class EcossistemaVersao
 
     public static function rotuloEcossistemaCurto(): string
     {
-        $nome = (string) config('ecossistema.nome', 'Ecossistema');
+        $nome = (string) config('ecossistema.nome', 'ECO');
         $ver = self::versaoEcossistema();
 
         return trim($nome.' '.$ver);
@@ -94,7 +94,7 @@ final class EcossistemaVersao
 
         $ttl = max(30, (int) config('ecossistema.cache_segundos', 300));
         try {
-            return Cache::remember('ecossistema.stack.idiario', $ttl, static function (): ?string {
+            return Cache::remember('ecossistema.stack.idiario.v2', $ttl, static function (): ?string {
                 foreach ([
                     base_path('../i-diario'),
                     base_path('i-diario'),
@@ -130,11 +130,11 @@ final class EcossistemaVersao
                     }
                 }
 
-                // Última release pública conhecida da linha Portabilis (fallback estável).
-                return '1.5.0';
+                // Linha modelo alinhada ao pacote 2.12 (fallback estável no rodapé).
+                return '2.12.x';
             });
         } catch (Throwable) {
-            return '1.5.0';
+            return '2.12.x';
         }
     }
 

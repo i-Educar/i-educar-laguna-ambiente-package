@@ -8,8 +8,8 @@ return [
     /** Semver do ecossistema municipal (produto integrado). */
     'versao' => env('ECOSSISTEMA_VERSAO', '3.0'),
 
-    /** Nome curto no rodapé. */
-    'nome' => env('ECOSSISTEMA_NOME', 'Ecossistema'),
+    /** Nome curto no rodapé / kicker (ex.: ECO 3.0). */
+    'nome' => env('ECOSSISTEMA_NOME', 'ECO'),
 
     /** Código do lançamento (changelog / release notes). */
     'codinome' => env('ECOSSISTEMA_CODINOME', 'Laguna'),
@@ -19,7 +19,7 @@ return [
 
     /**
      * Versão do i-Diário exibida no rodapé (após i-Educar).
-     * Preferir IDIARIO_VERSION no .env; senão tenta checkout local / release conhecida.
+     * Preferir IDIARIO_VERSION no .env; senão tenta checkout local / fallback modelo 2.12.x.
      */
     'idiario_versao' => env('IDIARIO_VERSION'),
 

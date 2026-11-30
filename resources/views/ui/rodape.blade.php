@@ -12,7 +12,7 @@
         ?? ($stack['ieducar'] ?? null)
         ?? (string) (config('app.version') ?? '2.12');
     $ecoVersao = $stack['ecossistema'] ?? (string) config('ecossistema.versao', '3.0');
-    $ecoNome = $stack['nome'] ?? (string) config('ecossistema.nome', 'Ecossistema');
+    $ecoNome = $stack['nome'] ?? (string) config('ecossistema.nome', 'ECO');
     $idiario = $stack['idiario'] ?? null;
     $ano = date('Y');
 @endphp
@@ -55,3 +55,24 @@
         <a href="https://librecode.coop/" target="_blank" rel="noopener">LibreCode</a>
     </span>
 </footer>
+{{-- Ponte: host deploy do monorepo está sem secrets; garante ECO no kicker suspenso. --}}
+@once
+<script>
+(function () {
+    var label = @json(
+        class_exists(\iEducar\Packages\BuritiLagunaAmbiente\Support\EcossistemaVersao::class)
+            ? \iEducar\Packages\BuritiLagunaAmbiente\Support\EcossistemaVersao::rotuloEcossistemaCurto()
+            : ('ECO '.(string) config('ecossistema.versao', '3.0'))
+    );
+    var el = document.querySelector('.rodape-operacao-kicker');
+    if (!el || !label) return;
+    el.innerHTML = '<i class="fa fa-cube" aria-hidden="true"></i> ' + label;
+    el.setAttribute('title', 'Versão do ecossistema SGE — ' + label);
+    var aside = el.closest('.rodape-operacao');
+    if (aside) {
+        aside.setAttribute('aria-label', label + ' — acesso e indicadores');
+        aside.setAttribute('data-eco-kicker', label);
+    }
+})();
+</script>
+@endonce
