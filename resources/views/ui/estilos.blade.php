@@ -201,23 +201,19 @@
     }
 
     /*
-      Lateral — contraste estável em todos os módulos.
-      Antes: ativo/hover misturava a cor da marca com branco → texto branco sumia
-      em marcas claras (âmbar, bege, teal médio). Agora o fundo ativo escurece
-      a marca (mix com #0a1218) e o texto/ícones ficam sempre claros.
+      Lateral — segue a skin (--nav / --nav-texto).
+      Texto claro fixo sumia no trilho claro do Buriti (ex.: /pre-matricula).
+      Hover e ativo usam a mesma tinta do trilho, não branco.
     */
     .app > .lateral,
     aside.lateral {
-        --nav-base: #101820;
-        --nav-link: #e8eef3;
-        --nav-link-suave: #a8b6c2;
-        --nav-icone: color-mix(in srgb, var(--destaque, var(--cor, #2f7ec4)) 55%, #fff);
-        background: linear-gradient(
-            180deg,
-            color-mix(in srgb, var(--cor, #1a5f9e) 28%, var(--nav-base)) 0%,
-            var(--nav-base) 55%
-        ) !important;
+        --nav-base: var(--nav, #f3f5f8);
+        --nav-link: var(--nav-texto, #243447);
+        --nav-link-suave: color-mix(in srgb, var(--nav-mute, #5c6b7a) 58%, var(--nav-texto, #243447));
+        --nav-icone: color-mix(in srgb, var(--nav-texto, #243447) 40%, var(--acento, var(--cor, #3d6f98)));
+        background: var(--nav, #f3f5f8) !important;
         color: var(--nav-link) !important;
+        border-right: 1px solid var(--nav-borda, var(--linha, #e3e8ef));
     }
     .app > .lateral .modulo-nome,
     aside.lateral .modulo-nome {
@@ -248,26 +244,25 @@
     .app > .lateral nav a:hover,
     aside.lateral .modulo a:hover,
     aside.lateral nav a:hover {
-        background: color-mix(in srgb, var(--cor, #1a5f9e) 42%, rgba(255,255,255,.1)) !important;
-        color: #fff !important;
-        border-color: color-mix(in srgb, var(--destaque, var(--cor)) 35%, transparent);
+        background: color-mix(in srgb, var(--nav-texto, #243447) 8%, transparent) !important;
+        color: var(--nav-texto, #243447) !important;
+        border-color: transparent;
     }
     .app > .lateral .modulo a:hover i,
     .app > .lateral nav a:hover i,
     aside.lateral .modulo a:hover i,
     aside.lateral nav a:hover i {
-        color: #fff !important;
+        color: var(--acento, var(--cor, #3d6f98)) !important;
     }
     .app > .lateral .modulo a.ativo,
     .app > .lateral nav a.ativo,
     aside.lateral .modulo a.ativo,
     aside.lateral nav a.ativo {
-        /* Mix com ink escuro → texto/ícone sempre brancos (terracotta / LibreCode red ok) */
-        background: color-mix(in srgb, var(--cor, #1a5f9e) 68%, #060b10) !important;
-        color: #fff !important;
+        background: color-mix(in srgb, var(--acento, var(--cor, #3d6f98)) 16%, transparent) !important;
+        color: var(--nav-texto, #243447) !important;
         font-weight: 700;
-        border-color: color-mix(in srgb, var(--destaque, var(--cor)) 45%, transparent);
-        box-shadow: inset 3px 0 0 var(--destaque, var(--cor, #2f7ec4));
+        border-color: transparent;
+        box-shadow: inset 3px 0 0 var(--acento, var(--cor, #3d6f98));
     }
     .app > .lateral .modulo a.ativo i,
     .app > .lateral nav a.ativo i,
@@ -275,7 +270,7 @@
     aside.lateral nav a.ativo i,
     .app > .lateral .modulo a.ativo small,
     aside.lateral .modulo a.ativo small {
-        color: #fff !important;
+        color: var(--acento, var(--cor, #3d6f98)) !important;
     }
     .app > .lateral .marca .icone,
     aside.lateral .marca .icone {
